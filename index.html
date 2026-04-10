@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ken Menchio | Built By Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --royal:       #0a1a6e;
+    --royal-deep:  #060e42;
+    --royal-mid:   #0d2080;
+    --royal-light: #1a3399;
+    --accent:      #4a9eda;
+    --accent-light:#7bbfe8;
+    --white:       #f0f4ff;
+    --white-dim:   rgba(240,244,255,0.65);
+    --muted:       #7a9abf;
+    --border:      rgba(74,158,218,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--royal-deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+
+  .hero-logo-banner {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
+  .hero-fade {
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, var(--royal-deep));
+    margin-top: -100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-content {
+    background: var(--royal-deep);
+    padding: 1rem 8% 6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,218,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,218,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-tagline em { font-style: italic; color: var(--accent-light); }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    font-weight: 300;
+    color: var(--white-dim);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-primary { background: var(--accent); color: var(--royal-deep); }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .btn-secondary { background: transparent; color: var(--white); border: 1px solid rgba(240,244,255,0.25); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-light); transform: translateY(-2px); }
+
+  /* NUMBERS */
+  .numbers {
+    background: var(--royal);
+    padding: 5rem 8%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .numbers::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,218,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,218,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .numbers-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .number-item { text-align: center; opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .number-item.visible { opacity: 1; transform: translateY(0); }
+
+  .number-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--accent-light);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .number-label { font-size: 0.74rem; color: var(--muted); line-height: 1.5; }
+
+  /* SHARED */
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  /* ABOUT */
+  .about { padding: 8rem 8%; background: var(--royal-deep); }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    color: var(--white);
+    margin-top: 0.5rem;
+  }
+
+  .about-left h2 em { font-style: italic; color: var(--accent-light); }
+
+  .about-right p { font-size: 1rem; line-height: 1.85; color: var(--white-dim); margin-bottom: 1.4rem; font-weight: 300; }
+  .about-right p strong { color: var(--white); font-weight: 500; }
+
+  /* WHAT */
+  .what { background: var(--royal); padding: 8rem 8%; border-top: 1px solid var(--border); position: relative; }
+
+  .what::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,218,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,218,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .what-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .what-header { margin-bottom: 3.5rem; }
+
+  .what-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--white);
+    margin-top: 0.5rem;
+  }
+
+  .what-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); }
+
+  .what-card { background: var(--royal-deep); padding: 2.2rem; transition: background 0.25s ease; }
+  .what-card:hover { background: var(--royal-light); }
+  .what-card:hover .what-title { color: var(--accent-light); }
+
+  .what-num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: rgba(74,158,218,0.15); line-height: 1; margin-bottom: 0.8rem; }
+  .what-title { font-size: 0.92rem; font-weight: 500; color: var(--white); margin-bottom: 0.65rem; transition: color 0.2s ease; }
+  .what-desc { font-size: 0.86rem; line-height: 1.75; color: var(--muted); font-weight: 300; }
+
+  /* LOOKING */
+  .looking { background: var(--royal-mid); padding: 8rem 8%; border-top: 1px solid var(--border); }
+
+  .looking-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .looking h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--white); margin-top: 0.5rem; line-height: 1.15; }
+  .looking h2 em { font-style: italic; color: var(--accent-light); }
+
+  .looking-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+
+  .tag { padding: 0.45rem 1.1rem; border: 1px solid var(--border); color: var(--accent-light); font-size: 0.78rem; letter-spacing: 0.05em; border-radius: 2px; background: rgba(74,158,218,0.07); }
+
+  .looking-details { display: flex; flex-direction: column; }
+
+  .detail-row { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(240,244,255,0.07); }
+
+  .detail-icon { width: 34px; height: 34px; background: rgba(74,158,218,0.1); border: 1px solid var(--border); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+
+  .detail-text { font-size: 0.88rem; color: var(--white-dim); font-weight: 300; }
+  .detail-text strong { color: var(--white); font-weight: 500; display: block; font-size: 0.76rem; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.15rem; }
+
+  /* CONTACT */
+  .contact { background: var(--royal-deep); padding: 7rem 8%; text-align: center; border-top: 1px solid var(--border); position: relative; }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(74,158,218,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); color: var(--white); margin-bottom: 1rem; position: relative; z-index: 1; }
+  .contact p { font-size: 1rem; color: var(--muted); font-weight: 300; margin-bottom: 2.5rem; max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.7; position: relative; z-index: 1; }
+
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  .btn-accent { background: var(--accent); color: var(--royal-deep); }
+  .btn-accent:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(240,244,255,0.2); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: var(--royal); padding: 1.75rem 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border); }
+  .footer-brand { font-family: 'DM Serif Display', serif; font-size: 0.95rem; color: var(--accent); letter-spacing: 0.06em; }
+  .footer-tagline { font-size: 0.72rem; color: var(--muted); font-style: italic; }
+  .footer-copy { font-size: 0.72rem; color: var(--muted); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .about-inner, .looking-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-content { padding: 1rem 6% 4rem; }
+    .numbers, .about, .what, .looking, .contact { padding: 5rem 6%; }
+    .hero-logo-banner { max-height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <img src="BBP_Logo.PNG" alt="Built By Process — Execution Creates Results" class="hero-logo-banner">
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <div class="hero-inner">
+      <h1 class="hero-tagline">20+ years building teams,<br>programs, and <em>outcomes that last.</em></h1>
+      <p class="hero-sub">Customer success leader and operational builder targeting AI and SaaS companies where relationship depth, process discipline, and genuine execution drive real growth. Remote / Hybrid · $140K+</p>
+      <div class="hero-cta">
+        <a href="mailto:kenmenchio@gmail.com" class="btn btn-primary">Get In Touch</a>
+        <a href="https://www.linkedin.com/in/ken-menchio" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers">
+  <div class="numbers-grid">
+    <div class="number-item"><div class="number-val">$183M</div><div class="number-label">Annual partner revenue managed at Avaya</div></div>
+    <div class="number-item"><div class="number-val">2,200+</div><div class="number-label">Financial institutions onboarded at CheckFree</div></div>
+    <div class="number-item"><div class="number-val">91</div><div class="number-label">Person org built at Veeam during hyper-growth</div></div>
+    <div class="number-item"><div class="number-val">$7M→$49M</div><div class="number-label">Channel program revenue growth at CheckFree</div></div>
+    <div class="number-item"><div class="number-val">125%</div><div class="number-label">YoY growth at Veeam · President's Club</div></div>
+    <div class="number-item"><div class="number-val">3→1 mo</div><div class="number-label">Time-to-value reduction at Avaya</div></div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <p class="section-label">Who I Am</p>
+      <h2>Builder.<br><em>Leader.</em><br>Closer.</h2>
+    </div>
+    <div class="about-right">
+      <p>I've spent 20+ years doing the work that keeps enterprise customers successful — onboarding them, building the relationships that retain them, and designing the operational frameworks that make both scale. I've managed partner ecosystems with 5,000+ accounts, led teams of 91 people, and consistently been the person leadership calls when a customer program needs fixing.</p>
+      <p>Customer success at a high level is something I've done, something I'm genuinely good at, and honestly — <strong>something I've missed.</strong> Those skills don't go away. They sharpen over time.</p>
+      <p>I actively use AI tools every day — Claude, ChatGPT, Grok, and agents — not as experiments, but as core parts of how I work. I want to bring that mindset to a company that's building at the AI frontier.</p>
+    </div>
+  </div>
+</section>
+
+<section class="what">
+  <div class="what-inner">
+    <div class="what-header">
+      <p class="section-label">What I Bring</p>
+      <h2>The capabilities that move the needle.</h2>
+    </div>
+    <div class="what-grid">
+      <div class="what-card"><div class="what-num">01</div><div class="what-title">Customer Onboarding & Deployment</div><div class="what-desc">Built frameworks that reduced deployment timelines from months to weeks across thousands of accounts. Onboarding is where retention is won or lost — I treat it that way.</div></div>
+      <div class="what-card"><div class="what-num">02</div><div class="what-title">Executive Relationship Management</div><div class="what-desc">C-suite engagement at CheckFree, Avaya, Veeam, and PCM. I build trust at the top and translate it into measurable account growth and renewal.</div></div>
+      <div class="what-card"><div class="what-num">03</div><div class="what-title">Team Building & Coaching</div><div class="what-desc">Hired, developed, and promoted top talent across 4 organizations. Built teams from zero — 0 to 91 at Veeam, 0 to 75 reps at PCM, 40+ globally at Avaya.</div></div>
+      <div class="what-card"><div class="what-num">04</div><div class="what-title">Playbook & Process Design</div><div class="what-desc">Turn ambiguity into executable systems. SOPs, success plans, QBR frameworks, onboarding sequences — I build the infrastructure that makes programs run without me.</div></div>
+      <div class="what-card"><div class="what-num">05</div><div class="what-title">Cross-Functional Orchestration</div><div class="what-desc">Fluent in Sales, Product, Engineering, and Finance. I align internal teams behind customer outcomes and translate technical needs into clear organizational action.</div></div>
+      <div class="what-card"><div class="what-num">06</div><div class="what-title">AI-Augmented Operations</div><div class="what-desc">Daily user of Claude, ChatGPT, Grok, and agents. I apply AI to accelerate customer success workflows — not as a novelty, but as a competitive advantage.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="looking">
+  <div class="looking-inner">
+    <div>
+      <p class="section-label">What I'm Looking For</p>
+      <h2>Ready to build<br>something <em>great</em><br>again.</h2>
+    </div>
+    <div>
+      <div class="looking-tags">
+        <span class="tag">Senior CSM</span>
+        <span class="tag">CS Manager</span>
+        <span class="tag">Account Management</span>
+        <span class="tag">Channel Management</span>
+        <span class="tag">AI & SaaS</span>
+        <span class="tag">Remote / Hybrid</span>
+      </div>
+      <div class="looking-details">
+        <div class="detail-row"><div class="detail-icon">⚡</div><div class="detail-text"><strong>Industry Focus</strong>AI, SaaS, and disruptive technology companies</div></div>
+        <div class="detail-row"><div class="detail-icon">📍</div><div class="detail-text"><strong>Location</strong>Remote or Hybrid · Travel up to 20–30%</div></div>
+        <div class="detail-row"><div class="detail-icon">🎯</div><div class="detail-text"><strong>Compensation</strong>$140K+ base · Open to total comp discussion</div></div>
+        <div class="detail-row"><div class="detail-icon">🛠️</div><div class="detail-text"><strong>Best Fit</strong>Companies that need a builder, not a bureaucrat</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Let's talk.</h2>
+  <p>If you're building something that needs an operator who knows how to win — I'd love to hear about it.</p>
+  <div class="contact-links">
+    <a href="mailto:kenmenchio@gmail.com" class="btn btn-accent">kenmenchio@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ken-menchio" target="_blank" class="btn btn-outline">LinkedIn Profile</a>
+    <a href="tel:6789836866" class="btn btn-outline">678-983-6866</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Built By Process</div>
+  <div class="footer-tagline">Execution Creates Results</div>
+  <div class="footer-copy">Ken Menchio · kenmenchio@gmail.com</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.number-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
